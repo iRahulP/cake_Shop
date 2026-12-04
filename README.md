@@ -4,6 +4,10 @@
 
 The Cake Shop is an eCommerce App which presesnts Current Bakery products offered and where a Customer could add product to cart and perform a checkout.
 
+## Requirements
+
+Use Node.js `v26.14.0`. With nvm, run `nvm install && nvm use` from the project directory.
+
 ## Available Scripts
 
 This project was bootstrapped with [Vite](https://vitejs.dev/).

@@ -1,46 +1,43 @@
-import { useRef, useState } from 'react';
+import { useId, useState } from 'react';
 
-import Input from '../../ui/Input';
-import classes from './BakeItemForm.module.css';
-
-const BakeItemForm = (props) => {
-  const [amountIsValid, setAmountIsValid] = useState(true);
-  const amountInputRef = useRef();
+const BakeItemForm = ({ onAddToCart }) => {
+  const [amount, setAmount] = useState('1');
+  const [error, setError] = useState('');
+  const inputId = useId();
 
   const submitHandler = (event) => {
     event.preventDefault();
+    const enteredAmount = Number(amount);
 
-    const enteredAmount = amountInputRef.current.value;
-    const enteredAmountNumber = +enteredAmount;
-
-    if (
-      enteredAmount.trim().length === 0 ||
-      enteredAmountNumber < 1 ||
-      enteredAmountNumber > 5
-    ) {
-      setAmountIsValid(false);
+    if (!Number.isInteger(enteredAmount) || enteredAmount < 1 || enteredAmount > 5) {
+      setError('Choose a quantity between 1 and 5.');
       return;
     }
 
-    props.onAddToCart(enteredAmountNumber);
+    onAddToCart(enteredAmount);
+    setError('');
   };
 
   return (
-    <form className={classes.form} onSubmit={submitHandler}>
-      <Input
-        ref={amountInputRef}
-        label='Amount'
-        input={{
-          id: 'amount',
-          type: 'number',
-          min: '1',
-          max: '5',
-          step: '1',
-          defaultValue: '1',
+    <form className="product-card__form" noValidate onSubmit={submitHandler}>
+      <label className="visually-hidden" htmlFor={inputId}>Quantity</label>
+      <input
+        id={inputId}
+        aria-label="Quantity"
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${inputId}-error` : undefined}
+        type="number"
+        min="1"
+        max="5"
+        step="1"
+        value={amount}
+        onChange={(event) => {
+          setAmount(event.target.value);
+          setError('');
         }}
       />
-      <button>+ Add</button>
-      {!amountIsValid && <p>Please enter a valid amount (1-5).</p>}
+      <button className="button button--small" type="submit">Add to bag</button>
+      {error && <p className="form-error" id={`${inputId}-error`} role="alert">{error}</p>}
     </form>
   );
 };

@@ -1,19 +1,21 @@
-import { Fragment } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import HeaderCartButton from './HeaderCartButton';
-import cakeImage from '../../assets/cake.jpg';
-import classes from './Header.module.css';
 
 const Header = (props) => {
   return (
-    <Fragment>
-      <header className={classes.header}>
-        <h1>Cake Shop</h1>
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link className="brand" to="/" aria-label="Weekend Cakes home">
+          <span>Weekend</span>
+          <span className="brand__accent">Cakes</span>
+        </Link>
+        <nav className="main-nav" aria-label="Main navigation">
+          <NavLink to="/" end>Our cakes</NavLink>
+          <NavLink to="/contact">Get in touch</NavLink>
+        </nav>
         <HeaderCartButton onClick={props.onShowCart} />
-      </header>
-      <div className={classes['main-image']}>
-        <img src={cakeImage} alt='Cakes!' />
       </div>
-    </Fragment>
+    </header>
   );
 };
 

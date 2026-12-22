@@ -1,9 +1,11 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import App from './App';
-import './index.css'
+import './index.css';
 
-ReactDOM.render(
-    <App />
-  ,document.getElementById('root')
-);
+const rootElement = document.getElementById('root');
+
+if (!rootElement) {
+  throw new Error('The app root element was not found.');
+}
+
+createRoot(rootElement).render(<App />);

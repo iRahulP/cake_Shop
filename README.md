@@ -1,32 +1,37 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/5d0702c0-0228-4f6b-9c56-c30d2d8273bc/deploy-status)](https://app.netlify.com/sites/custom-cake-shop/deploys)
+# Weekend Cakes
 
-# https://custom-cake-shop.netlify.app/
-
-The Cake Shop is an eCommerce App which presesnts Current Bakery products offered and where a Customer could add product to cart and perform a checkout.
+A responsive React storefront for browsing the Weekend Cakes collection and contacting the bakery to request an order. The site does not take payment or confirm order availability.
 
 ## Requirements
 
-Use Node.js `v26.14.0`. With nvm, run `nvm install && nvm use` from the project directory.
+Use Node.js `26.14.0`. With nvm, run `nvm install && nvm use` from the project directory.
 
-## Available Scripts
+## Development
 
-This project was bootstrapped with [Vite](https://vitejs.dev/).
+```sh
+npm install
+npm run dev
+```
 
-In the project directory, you can run:
+Open the local URL printed by Vite.
 
-### `npm run dev`
+## Checks
 
-Runs the app in the development mode.\
-Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
+```sh
+npm test
+npm run build
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+`npm test` runs the storefront interaction tests with Vitest and Testing Library. `npm run build` creates the production site in `dist`.
 
-### `npm run build`
+## Routes
 
-Builds the app for production to the `dist` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `/` — storefront and cake collection
+- `/cakes/:slug` — individual cake details
+- `/order` and `/contact` — request-order contact options
 
-### `npm run preview`
+Netlify rewrites client-side routes to `index.html`; static assets continue to be served normally.
 
-Locally preview the production build.
+## Product and order information
+
+Product names, displayed prices, copy, and image references live in `src/data/products.js`. Verify product details, pricing/currency, social contact, and fulfillment arrangements with the bakery before launch. The current request flow links to Instagram; there is no checkout or order-management backend.

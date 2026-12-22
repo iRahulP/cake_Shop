@@ -7,10 +7,20 @@ const defaultCartState = {
   totalAmount: 0,
 };
 
+const getTotalAmount = (items) =>
+  Number(items.reduce((total, item) => total + item.price * item.amount, 0).toFixed(2));
+
 const cartReducer = (state, action) => {
   if (action.type === 'ADD') {
-    const updatedTotalAmount =
-      state.totalAmount + action.item.price * action.item.amount;
+    if (
+      !action.item ||
+      !Number.isInteger(action.item.amount) ||
+      action.item.amount < 1 ||
+      !Number.isFinite(action.item.price) ||
+      action.item.price < 0
+    ) {
+      return state;
+    }
 
     const existingCartItemIndex = state.items.findIndex(
       (item) => item.id === action.item.id
@@ -31,7 +41,7 @@ const cartReducer = (state, action) => {
 
     return {
       items: updatedItems,
-      totalAmount: updatedTotalAmount,
+      totalAmount: getTotalAmount(updatedItems),
     };
   }
   if (action.type === 'REMOVE') {
@@ -39,10 +49,13 @@ const cartReducer = (state, action) => {
       (item) => item.id === action.id
     );
     const existingItem = state.items[existingCartItemIndex];
-    const updatedTotalAmount = state.totalAmount - existingItem.price;
+    if (!existingItem) {
+      return state;
+    }
+
     let updatedItems;
     if (existingItem.amount === 1) {
-      updatedItems = state.items.filter(item => item.id !== action.id);
+      updatedItems = state.items.filter((item) => item.id !== action.id);
     } else {
       const updatedItem = { ...existingItem, amount: existingItem.amount - 1 };
       updatedItems = [...state.items];
@@ -51,11 +64,11 @@ const cartReducer = (state, action) => {
 
     return {
       items: updatedItems,
-      totalAmount: updatedTotalAmount
+      totalAmount: getTotalAmount(updatedItems),
     };
   }
 
-  return defaultCartState;
+  return state;
 };
 
 const CartProvider = (props) => {

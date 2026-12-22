@@ -2,7 +2,6 @@ import { useContext, useEffect, useState } from 'react';
 
 import CartIcon from '../cart/CartIcon';
 import CartContext from '../store/CartContext';
-import classes from './HeaderCartButton.module.css';
 
 const HeaderCartButton = (props) => {
   const [btnIsHighlighted, setBtnIsHighlighted] = useState(false);
@@ -14,7 +13,7 @@ const HeaderCartButton = (props) => {
     return curNumber + item.amount;
   }, 0);
 
-  const btnClasses = `${classes.button} ${btnIsHighlighted ? classes.bump : ''}`;
+  const btnClasses = `cart-trigger ${btnIsHighlighted ? 'cart-trigger--bump' : ''}`;
 
   useEffect(() => {
     if (items.length === 0) {
@@ -32,12 +31,16 @@ const HeaderCartButton = (props) => {
   }, [items]);
 
   return (
-    <button className={btnClasses} onClick={props.onClick}>
-      <span className={classes.icon}>
+    <button
+      className={btnClasses}
+      onClick={props.onClick}
+      aria-label={`Open your bag, ${numberOfCartItems} ${numberOfCartItems === 1 ? 'item' : 'items'}`}
+    >
+      <span className="cart-trigger__icon" aria-hidden="true">
         <CartIcon />
       </span>
-      <span>Your Cart</span>
-      <span className={classes.badge}>{numberOfCartItems}</span>
+      <span className="cart-trigger__label">Your bag</span>
+      <span className="cart-trigger__count" aria-hidden="true">{numberOfCartItems}</span>
     </button>
   );
 };
